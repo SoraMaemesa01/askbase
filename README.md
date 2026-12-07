@@ -38,6 +38,8 @@ Express server  --->  knowledge router  --->  retrieval + answer pipeline (next 
 
 The detailed design is in [`docs/architecture.md`](docs/architecture.md), and the implementation plan is in [`plan.md`](plan.md).
 
+The repository also includes a personal portfolio route at `/portfolio`, designed to present selected work, technical focus, and contact guidance alongside the flagship AskBase experience.
+
 ## Tech stack
 
 - React 19, TypeScript, Vite, Tailwind CSS
