@@ -45,7 +45,7 @@ The repository also includes a personal portfolio route at `/portfolio`, designe
 - React 19, TypeScript, Vite, Tailwind CSS
 - Express, tRPC, Zod
 - Drizzle ORM and MySQL-ready schema
-- Vitest, TypeScript checks, and GitHub Actions
+- Vitest, TypeScript checks, and a deployment-oriented repository workflow
 - Docker-ready server build
 
 ## Run locally
