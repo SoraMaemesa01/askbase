@@ -1,14 +1,98 @@
-# AskBase — AI Knowledge Assistant
+# AskBase
 
-React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
+> Evidence-first answers for teams that need to verify what they read.
 
-- `pnpm dev`: development server; honors `PORT` (default 3000).
-- `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
-- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes.
-- `pnpm check` / `pnpm test`: types and application tests.
+AskBase is a production-oriented AI knowledge assistant. It lets a team ask questions about its internal documents and receive a concise answer with source citations, a relevance signal, and an explicit grounding state.
 
-Start with the Webdev skill's default-template guide. Platform login, storage, payments and service contracts live in its shared references; read the relevant capability before extending its helper.
+This repository is intentionally built as a portfolio project: it shows how an AI feature moves from a polished interface toward a reliable system with typed APIs, retrieval boundaries, evaluation signals, security considerations, and deployment discipline.
 
-`server/_core/publicConfig.ts` exposes only named public runtime values. Private keys stay server-side. The platform serves managed `/manus-storage/` assets; the application does not register a second proxy.
+## Why this project exists
 
-Platform configuration is readable and editable through `webdev.config`. Default settings are initial values, not enforced constraints. The agent may modify the files, commands and configuration or follow the flexible guide for another stack.
+Many AI demos stop at a chat box. AskBase focuses on the harder engineering questions: Where did the answer come from? How relevant was the retrieved passage? What should happen when the system is uncertain? How can a team evaluate and improve quality over time?
+
+## Current status
+
+The first vertical slice is complete and checkpointed. It includes the research-desk interface, interactive demo questions, cited source passages, confidence indicators, evaluation signals, and a typed tRPC knowledge router. The next implementation phase will connect persistent documents, real retrieval, managed model calls, authentication boundaries, and automated evaluation.
+
+## Product tour
+
+- **Ask workspace:** question composer with starter prompts and follow-up flow.
+- **Grounded answer:** answer copy, generation state, confidence meter, and source citation.
+- **Evidence drawer:** source document, page, relevance, and quoted passage.
+- **Knowledge base:** indexed document list with context state and update timestamps.
+- **Quality signals:** retrieval precision, groundedness, and citation coverage.
+- **Typed backend:** `knowledge.documents`, `knowledge.ask`, and `knowledge.evaluation` procedures provide a clear boundary for the next retrieval implementation.
+
+## Architecture
+
+```text
+React + TypeScript UI
+        |
+        | tRPC / typed procedures
+        v
+Express server  --->  knowledge router  --->  retrieval + answer pipeline (next phase)
+        |
+        +--> Drizzle / MySQL persistence (next phase)
+        +--> auth and user/document boundaries (next phase)
+```
+
+The detailed design is in [`docs/architecture.md`](docs/architecture.md), and the implementation plan is in [`plan.md`](plan.md).
+
+## Tech stack
+
+- React 19, TypeScript, Vite, Tailwind CSS
+- Express, tRPC, Zod
+- Drizzle ORM and MySQL-ready schema
+- Vitest, TypeScript checks, and GitHub Actions
+- Docker-ready server build
+
+## Run locally
+
+Requirements: Node.js 20+, pnpm 10+, and a configured database only when working on persistence.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Useful commands:
+
+```bash
+pnpm check       # TypeScript validation
+pnpm test        # Test suite
+pnpm build       # Production client and server build
+pnpm db:migrate  # Apply checked-in Drizzle migrations
+```
+
+## Project structure
+
+```text
+client/          React application and product UI
+server/          Express server, tRPC router, and persistence helpers
+drizzle/         Database schema and migrations
+docs/            Architecture, roadmap, and project notes
+public/          Route manifest and browser-served assets
+plan.md          Approved product and design plan
+TODO.md          Delivered outcomes and next milestones
+```
+
+## Quality and security
+
+The project keeps private credentials server-side, validates typed API input, and is designed to add protected user/document boundaries before real internal documents are connected. Never commit API keys, personal documents, production logs, or database credentials. See [`SECURITY.md`](SECURITY.md) for the reporting policy.
+
+## Roadmap
+
+1. Persist documents, conversations, and evaluation cases with Drizzle.
+2. Add document upload, extraction, chunking, and hybrid retrieval.
+3. Connect a managed LLM with citations and refusal behavior.
+4. Add authentication and per-user/per-workspace access control.
+5. Add retrieval and answer-quality evaluation runs with stored results.
+6. Add observability, CI quality gates, and a deployment walkthrough.
+
+## Portfolio context
+
+AskBase is maintained as an entry-level applied AI/software engineering portfolio project. The goal is to demonstrate product judgment, full-stack implementation, typed interfaces, and responsible AI engineering—not to claim production readiness before the remaining roadmap is delivered.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).
